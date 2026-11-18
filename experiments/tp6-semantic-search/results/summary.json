@@ -1,0 +1,29 @@
+{
+  "configuration": {
+    "document_count": 12,
+    "query_count": 10,
+    "top_k": 3,
+    "repetitions": 5,
+    "warmup_queries": 1
+  },
+  "setup_time_ms": {
+    "tfidf": 8.334799999829556,
+    "semantic": 9329.946099999688
+  },
+  "results": [
+    {
+      "method": "TF-IDF",
+      "precision_at_3": 0.3333333333333333,
+      "recall_at_3": 1.0,
+      "mrr": 0.8,
+      "average_latency_ms": 1.107800000027055
+    },
+    {
+      "method": "Multilingual-E5-Small",
+      "precision_at_3": 0.3333333333333333,
+      "recall_at_3": 1.0,
+      "mrr": 0.9,
+      "average_latency_ms": 18.128019999912794
+    }
+  ]
+}

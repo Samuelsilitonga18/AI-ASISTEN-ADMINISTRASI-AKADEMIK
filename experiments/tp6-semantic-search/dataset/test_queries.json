@@ -1,0 +1,52 @@
+﻿[
+  {
+    "query_id": "Q001",
+    "query": "Bagaimana cara memilih mata kuliah untuk semester berikutnya?",
+    "relevant_doc_ids": ["DOC001"]
+  },
+  {
+    "query_id": "Q002",
+    "query": "Saya ingin mengetahui tagihan uang kuliah dan kapan harus membayarnya.",
+    "relevant_doc_ids": ["DOC002"]
+  },
+  {
+    "query_id": "Q003",
+    "query": "Kapan dan di ruangan mana saya harus mengikuti tes akhir semester?",
+    "relevant_doc_ids": ["DOC003"]
+  },
+  {
+    "query_id": "Q004",
+    "query": "Bagaimana prosedur berhenti kuliah sementara selama satu semester?",
+    "relevant_doc_ids": ["DOC004"]
+  },
+  {
+    "query_id": "Q005",
+    "query": "Saya membutuhkan rekap seluruh nilai mata kuliah yang sudah diambil.",
+    "relevant_doc_ids": ["DOC005"]
+  },
+  {
+    "query_id": "Q006",
+    "query": "Apa saja berkas yang perlu disiapkan sebelum menyelesaikan studi?",
+    "relevant_doc_ids": ["DOC006"]
+  },
+  {
+    "query_id": "Q007",
+    "query": "Bagaimana cara meminjam dan mengembalikan buku kampus?",
+    "relevant_doc_ids": ["DOC007"]
+  },
+  {
+    "query_id": "Q008",
+    "query": "Bagaimana menjaga akun surat elektronik kampus agar tetap aman?",
+    "relevant_doc_ids": ["DOC008"]
+  },
+  {
+    "query_id": "Q009",
+    "query": "Di mana saya bisa melihat jam kelas dan nama dosen pengajar?",
+    "relevant_doc_ids": ["DOC009"]
+  },
+  {
+    "query_id": "Q010",
+    "query": "Apa yang perlu disiapkan untuk mengikuti program magang?",
+    "relevant_doc_ids": ["DOC010"]
+  }
+]

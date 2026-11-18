@@ -1,0 +1,74 @@
+﻿[
+  {
+    "id": "DOC001",
+    "title": "Panduan Pengisian Kartu Rencana Studi",
+    "category": "akademik",
+    "content": "Kartu Rencana Studi atau KRS merupakan daftar mata kuliah yang direncanakan mahasiswa untuk diikuti dalam satu semester. Mahasiswa perlu memeriksa mata kuliah, jumlah SKS, dan jadwal sebelum menyimpan pengajuan KRS."
+  },
+  {
+    "id": "DOC002",
+    "title": "Informasi Pembayaran Biaya Kuliah",
+    "category": "keuangan",
+    "content": "Informasi pembayaran biaya pendidikan mencakup tagihan kuliah, nominal yang harus dibayarkan, batas waktu pembayaran, dan bukti transaksi. Mahasiswa perlu menyimpan bukti pembayaran untuk keperluan pemeriksaan administrasi."
+  },
+  {
+    "id": "DOC003",
+    "title": "Jadwal Ujian Semester",
+    "category": "akademik",
+    "content": "Jadwal ujian semester memuat tanggal, waktu, mata kuliah, dan ruang pelaksanaan ujian. Mahasiswa perlu memeriksa jadwal agar mengetahui kapan dan di mana setiap ujian berlangsung."
+  },
+  {
+    "id": "DOC004",
+    "title": "Prosedur Pengajuan Cuti Akademik",
+    "category": "akademik",
+    "content": "Cuti akademik merupakan penghentian kegiatan perkuliahan sementara untuk periode tertentu. Pengajuan cuti memerlukan permohonan administrasi dan pemeriksaan status akademik mahasiswa."
+  },
+  {
+    "id": "DOC005",
+    "title": "Panduan Permintaan Transkrip Nilai",
+    "category": "akademik",
+    "content": "Transkrip nilai adalah dokumen yang memuat riwayat mata kuliah dan hasil penilaian mahasiswa. Permintaan transkrip digunakan ketika mahasiswa membutuhkan rekap nilai untuk keperluan akademik atau administrasi."
+  },
+  {
+    "id": "DOC006",
+    "title": "Persyaratan Administrasi Kelulusan",
+    "category": "kelulusan",
+    "content": "Administrasi kelulusan berkaitan dengan pemeriksaan penyelesaian kewajiban akademik dan dokumen mahasiswa sebelum dinyatakan memenuhi persyaratan kelulusan. Kelengkapan berkas perlu diperiksa sebelum proses akhir kelulusan."
+  },
+  {
+    "id": "DOC007",
+    "title": "Informasi Layanan Perpustakaan",
+    "category": "layanan",
+    "content": "Layanan perpustakaan menyediakan fasilitas peminjaman dan pengembalian buku, pencarian koleksi, serta akses bahan bacaan. Pengguna perlu memperhatikan informasi peminjaman dan pengembalian koleksi."
+  },
+  {
+    "id": "DOC008",
+    "title": "Panduan Penggunaan Email Mahasiswa",
+    "category": "teknologi",
+    "content": "Email mahasiswa merupakan sarana komunikasi digital untuk menerima informasi akademik dan berkomunikasi menggunakan akun institusi. Pengguna perlu menjaga keamanan akun dan tidak membagikan kata sandi."
+  },
+  {
+    "id": "DOC009",
+    "title": "Informasi Jadwal Perkuliahan",
+    "category": "akademik",
+    "content": "Jadwal perkuliahan berisi daftar mata kuliah, hari, jam, ruang kelas, dan dosen pengampu. Mahasiswa dapat menggunakan informasi jadwal untuk merencanakan kegiatan belajar selama semester."
+  },
+  {
+    "id": "DOC010",
+    "title": "Panduan Administrasi Kerja Praktik",
+    "category": "akademik",
+    "content": "Kerja praktik atau magang merupakan kegiatan pembelajaran di lingkungan kerja. Administrasi kerja praktik dapat mencakup pengajuan, dokumen pendukung, informasi pembimbing, dan laporan kegiatan."
+  },
+  {
+    "id": "DOC011",
+    "title": "Informasi Program Beasiswa",
+    "category": "keuangan",
+    "content": "Program beasiswa merupakan bantuan pembiayaan pendidikan bagi mahasiswa yang memenuhi kriteria program. Informasi beasiswa dapat mencakup persyaratan pendaftaran, dokumen pendukung, dan proses seleksi."
+  },
+  {
+    "id": "DOC012",
+    "title": "Panduan Perubahan Data Mahasiswa",
+    "category": "administrasi",
+    "content": "Perubahan data mahasiswa merupakan proses pembaruan informasi identitas atau data pribadi pada catatan administrasi. Permintaan pembaruan perlu disertai informasi yang benar dan dokumen pendukung yang relevan."
+  }
+]

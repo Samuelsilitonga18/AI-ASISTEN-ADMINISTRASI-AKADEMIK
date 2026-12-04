@@ -1,0 +1,33 @@
+﻿JUDUL: Panduan Simulasi Pengajuan Surat Keterangan Aktif Mahasiswa
+DOCUMENT_ID: DOC-ADM-001
+SOURCE_VERSION: 2
+
+STATUS DOKUMEN:
+Dokumen simulasi versi 2 untuk pengujian proyek AdminKampus AI.
+Bukan dokumen resmi atau kebijakan Universitas Prima Indonesia.
+
+DESKRIPSI:
+Dokumen ini menjelaskan contoh alur pengajuan surat keterangan aktif mahasiswa dengan penambahan tahapan pemeriksaan dokumen.
+
+PERSYARATAN SIMULASI:
+1. Mahasiswa menyiapkan identitas mahasiswa.
+2. Mahasiswa mengisi formulir pengajuan.
+3. Mahasiswa menyampaikan tujuan pengajuan surat.
+4. Mahasiswa melampirkan bukti identitas mahasiswa.
+5. Data pengajuan diperiksa oleh petugas administrasi dalam simulasi.
+
+ALUR SIMULASI:
+1. Mahasiswa mengajukan permohonan.
+2. Sistem menerima data pengajuan.
+3. Petugas melakukan pemeriksaan kelengkapan data.
+4. Petugas melakukan verifikasi dokumen identitas.
+5. Jika data lengkap dan terverifikasi, pengajuan diteruskan untuk proses pembuatan surat.
+6. Draft surat diperiksa sebelum dinyatakan selesai.
+
+CATATAN:
+Seluruh persyaratan dan alur dalam dokumen ini hanya contoh untuk pengujian sistem AI. Informasi ini tidak boleh dianggap sebagai prosedur administrasi resmi kampus.
+
+PERUBAHAN DARI VERSI 1:
+- Penambahan persyaratan bukti identitas mahasiswa.
+- Penambahan tahap verifikasi dokumen identitas.
+- Penyesuaian alur pemeriksaan sebelum pembuatan surat.

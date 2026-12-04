@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#481184">
+<title>AdminKampus AI | Universitas Prima Indonesia</title>
+
+
+<style>
+:root {
+    --unpri-purple: #481184;
+    --unpri-deep: #2f0759;
+    --unpri-mid: #6724a0;
+    --unpri-gold: #ffc400;
+    --ink: #241b2d;
+    --muted: #756d7e;
+    --line: #e9e3ee;
+    --surface: #ffffff;
+    --page: #faf9fc;
+    --soft-purple: #f3edf9;
+    --success: #218653;
+    --radius: 16px;
+    --shadow: 0 12px 34px rgba(47, 7, 89, .08);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--page);
+    font-family: "Lato", "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+button, textarea { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+
+.utility {
+    min-height: 34px;
+    padding: 0 6.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: var(--unpri-deep);
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: .15px;
+}
+.utility-links { display: flex; align-items: center; gap: 24px; }
+.utility a { color: #fff; text-decoration: none; opacity: .92; }
+.utility a:hover { color: var(--unpri-gold); }
+
+.navbar {
+    min-height: 78px;
+    padding: 0 6.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 220px; }
+.brand-mark {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: var(--unpri-purple);
+    color: var(--unpri-gold);
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: -.5px;
+    box-shadow: 0 5px 12px rgba(72, 17, 132, .18);
+}
+.brand-logo {
+    display: block;
+    width: 220px;
+    height: auto;
+    max-width: 100%;
+}
+.brand-name { color: var(--unpri-purple); font-size: 19px; font-weight: 800; letter-spacing: -.45px; }
+.brand-subtitle { margin-top: 4px; color: #82798a; font-size: 9px; font-weight: 700; letter-spacing: 1px; }
+.nav-links { display: flex; align-items: center; gap: 27px; font-size: 12px; font-weight: 700; }
+.nav-links a { color: #30263a; text-decoration: none; transition: color .18s ease; }
+.nav-links a:hover { color: var(--unpri-purple); }
+.nav-button {
+    border: 0;
+    border-radius: 9px;
+    padding: 13px 20px;
+    color: var(--unpri-deep);
+    background: var(--unpri-gold);
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 5px 12px rgba(255, 196, 0, .18);
+}
+.nav-button:hover, .send-button:hover { background: #f0b900; }
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 58px 7% 62px;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 82% 12%, rgba(142, 72, 195, .65), transparent 36%),
+        linear-gradient(112deg, #351064 0%, #501486 56%, #7029a9 100%);
+}
+.hero::before, .hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.11);
+    border-radius: 50%;
+    pointer-events: none;
+}
+.hero::before { width: 430px; height: 430px; right: -180px; bottom: -310px; box-shadow: 0 0 0 34px rgba(255,255,255,.035), 0 0 0 70px rgba(255,255,255,.025); }
+.hero::after { width: 230px; height: 230px; right: -105px; bottom: -175px; }
+.hero-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(30px, 5vw, 70px);
+    max-width: 1120px;
+    margin: auto;
+}
+.eyebrow { margin-bottom: 16px; color: var(--unpri-gold); font-size: 11px; font-weight: 900; letter-spacing: 1.8px; }
+.hero h1 { margin: 0 0 17px; font-size: clamp(32px, 4vw, 48px); line-height: 1.12; letter-spacing: -1.3px; font-weight: 850; }
+.hero h1 span { color: var(--unpri-gold); }
+.hero-description { max-width: 490px; color: #eee5f6; font-size: 14px; line-height: 1.9; }
+.hero-points { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 25px; color: #f5edf9; font-size: 11px; font-weight: 600; }
+.hero-points span::before { content: "✓"; margin-right: 7px; color: var(--unpri-gold); font-weight: 900; }
+
+.hero-panel {
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,.45);
+    border-radius: 17px;
+    color: var(--ink);
+    background: #fff;
+    box-shadow: 0 22px 55px rgba(24, 0, 43, .24);
+}
+.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+.panel-heading strong { color: var(--unpri-deep); font-size: 14px; font-weight: 800; }
+.online { color: var(--success); font-size: 10px; font-weight: 700; white-space: nowrap; }
+.online::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #32b66e; }
+.hero-input { display: flex; align-items: center; gap: 10px; padding: 12px 13px; border: 1px solid #e7e1ec; border-radius: 11px; transition: border-color .18s, box-shadow .18s; }
+.hero-input:focus-within { border-color: #a77acb; box-shadow: 0 0 0 3px rgba(103,36,160,.08); }
+.hero-input textarea { width: 100%; height: 49px; resize: none; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 12px; line-height: 1.6; }
+.hero-input button { flex: 0 0 40px; width: 40px; height: 40px; border: 0; border-radius: 9px; color: var(--unpri-deep); background: var(--unpri-gold); font-size: 20px; font-weight: 800; }
+.panel-caption { margin-top: 12px; color: var(--muted); font-size: 10px; }
+
+.main-content { max-width: 1160px; margin: auto; padding: 54px 25px 70px; }
+.section-heading { margin-bottom: 29px; text-align: center; }
+.section-heading h2 { margin: 0 0 9px; color: var(--unpri-purple); font-size: 26px; font-weight: 850; letter-spacing: -.5px; }
+.section-heading p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+.services { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; }
+.service-card {
+    min-height: 170px;
+    padding: 22px 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    cursor: pointer;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.service-card:hover, .service-card:focus-visible { transform: translateY(-3px); border-color: #c9afe0; box-shadow: var(--shadow); outline: none; }
+.service-icon { width: 44px; height: 44px; display: grid; place-items: center; margin-bottom: 17px; border-radius: 11px; color: var(--unpri-purple); background: var(--soft-purple); }
+.service-icon svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.service-card h3 { margin: 0 0 8px; color: var(--unpri-deep); font-size: 14px; font-weight: 800; }
+.service-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+
+.chat-section { margin-top: 54px; scroll-margin-top: 100px; }
+.chat-card { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 10px 32px rgba(45,15,75,.055); }
+.chat-header { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 19px 23px; border-bottom: 1px solid var(--line); background: #fff; }
+.chat-header strong { color: var(--unpri-deep); font-size: 14px; font-weight: 800; }
+.chat-header small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+.chat-messages { min-height: 250px; max-height: 460px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; padding: 24px; background: #fcfbfd; }
+.welcome-message { display: flex; align-items: flex-start; gap: 12px; }
+.bot-avatar { flex: 0 0 36px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; color: var(--unpri-gold); background: var(--unpri-purple); font-size: 12px; font-weight: 900; }
+.message { max-width: 82%; padding: 13px 16px; border-radius: 13px; font-size: 13px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.message.bot { align-self: flex-start; border: 1px solid var(--line); border-top-left-radius: 4px; background: #fff; }
+.message.user { align-self: flex-end; border-top-right-radius: 4px; color: #fff; background: var(--unpri-purple); }
+.notice { margin-top: 11px; padding: 10px 12px; border: 1px solid #f0dfaa; border-radius: 8px; color: #765817; background: #fff8e5; font-size: 10px; line-height: 1.6; }
+.composer { padding: 17px 20px; border-top: 1px solid var(--line); background: #fff; }
+.composer textarea { width: 100%; min-height: 60px; max-height: 145px; resize: vertical; border: 0; outline: 0; color: var(--ink); font-size: 13px; line-height: 1.6; }
+.composer textarea:focus-visible { outline: none; }
+.composer-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.composer-hint { color: var(--muted); font-size: 10px; }
+.composer-actions { display: flex; gap: 8px; }
+.secondary-button { padding: 10px 14px; border: 1px solid #e9e0f1; border-radius: 8px; color: var(--unpri-purple); background: var(--soft-purple); font-size: 11px; font-weight: 750; }
+.secondary-button:hover { background: #eadcf6; }
+.send-button { padding: 10px 17px; border: 0; border-radius: 8px; color: var(--unpri-deep); background: var(--unpri-gold); font-size: 11px; font-weight: 850; }
+.send-button:disabled { opacity: .55; cursor: not-allowed; }
+.chat-notice { padding: 12px 16px; border-top: 1px solid #f0ebf4; color: var(--muted); background: #fff; text-align: center; font-size: 10px; line-height: 1.6; }
+
+.footer { padding: 35px 6.5% 28px; color: #fff; background: var(--unpri-deep); }
+.footer-inner { max-width: 1120px; margin: auto; display: grid; grid-template-columns: 1.4fr 1fr; align-items: start; gap: 35px; }
+.footer-brand { display: flex; align-items: center; gap: 13px; }
+.footer-logo-placeholder { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.25); border-radius: 10px; color: var(--unpri-gold); font-size: 12px; font-weight: 900; }
+.footer strong { color: var(--unpri-gold); font-size: 14px; }
+.footer p { margin: 8px 0 0; color: #d7c7e9; font-size: 11px; line-height: 1.8; }
+.footer-note { text-align: right; }
+.footer-bottom { max-width: 1120px; margin: 25px auto 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12); color: #bca9d0; font-size: 10px; }
+
+@media (max-width: 900px) {
+    .navbar { padding-inline: 4%; }
+    .nav-links { gap: 15px; }
+    .hero-content { grid-template-columns: 1fr; gap: 28px; max-width: 700px; }
+    .hero-panel { max-width: 100%; }
+    .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .utility { padding-inline: 16px; font-size: 9px; }
+    .utility-links { gap: 12px; }
+    .utility-links a:nth-child(2) { display: none; }
+    .navbar { min-height: 68px; padding-inline: 16px; }
+    .brand { min-width: 0; gap: 9px; }
+    .brand-mark { width: 39px; height: 39px; }
+    .brand-logo {
+    display: block;
+    width: 220px;
+    height: auto;
+    max-width: 100%;
+}
+.brand-name { font-size: 16px; }
+    .brand-subtitle { font-size: 8px; letter-spacing: .7px; }
+    .nav-links { gap: 0; }
+    .nav-links a { display: none; }
+    .nav-button { padding: 11px 13px; font-size: 11px; }
+    .hero { padding: 40px 19px 43px; }
+    .hero h1 { font-size: 34px; }
+    .hero-description { font-size: 13px; }
+    .hero-points { gap: 11px; font-size: 10px; }
+    .hero-panel { padding: 18px; }
+    .main-content { padding: 42px 15px 52px; }
+    .section-heading h2 { font-size: 23px; }
+    .services { gap: 10px; }
+    .service-card { min-height: 165px; padding: 16px 13px; }
+    .service-card h3 { font-size: 12px; }
+    .service-card p { font-size: 10px; }
+    .chat-section { margin-top: 43px; }
+    .chat-header { padding: 15px; }
+    .chat-messages { min-height: 220px; padding: 15px; }
+    .message { max-width: 94%; font-size: 12px; }
+    .composer { padding: 13px; }
+    .composer-hint { display: none; }
+    .footer-inner { grid-template-columns: 1fr; gap: 20px; }
+    .footer-note { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="utility">
+    <div class="utility-links">
+        <a href="#chat">Mahasiswa</a>
+        <a href="#services">Layanan Akademik</a>
+        <a href="#footer">Tentang</a>
+    </div>
+    <div>UNIVERSITAS PRIMA INDONESIA</div>
+</div>
+
+<header class="navbar">
+    <div class="brand">
+    <img
+        class="brand-logo"
+        src="/static/logo-adminkampus-ai.svg"
+        alt="AdminKampus AI - Asisten Administrasi Akademik"
+    >
+</div>
+
+    <nav class="nav-links">
+        <a href="#services">Layanan Akademik</a>
+        <a href="#chat">Asisten AI</a>
+        <a href="#footer">Tentang</a>
+        <button class="nav-button" onclick="focusChat()">Mulai Bertanya</button>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <div>
+            <div class="eyebrow">ASISTEN ADMINISTRASI AKADEMIK</div>
+            <h1>Halo, Mahasiswa <span>UNPRI!</span></h1>
+            <div class="hero-description">
+                Temukan informasi akademik dengan lebih mudah.
+                AdminKampus AI siap membantu menjawab pertanyaan
+                seputar layanan dan administrasi perkuliahan.
+            </div>
+
+            <div class="hero-points">
+                <span>Asisten AI lokal</span>
+                <span>Informasi terarah</span>
+                <span>Mudah digunakan</span>
+            </div>
+        </div>
+
+        <div class="hero-panel">
+            <div class="panel-heading">
+                <strong>Tanyakan kepada AdminKampus AI</strong>
+                <span class="online">Online</span>
+            </div>
+
+            <form id="heroForm">
+                <div class="hero-input">
+                    <textarea id="heroQuestion"
+                        placeholder="Contoh: Bagaimana cara mengajukan surat aktif kuliah?"></textarea>
+                    <button type="submit" aria-label="Kirim pertanyaan">↑</button>
+                </div>
+            </form>
+
+            <div class="panel-caption">
+                Didukung AI lokal menggunakan Qwen 2.5 3B
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="main-content">
+
+    <section id="services">
+        <div class="section-heading">
+            <h2>Layanan Akademik</h2>
+            <p>Pilih topik yang ingin Anda tanyakan kepada asisten akademik.</p>
+        </div>
+
+        <div class="services">
+            <article class="service-card" role="button" tabindex="0" data-question="Bagaimana prosedur pengajuan surat keterangan aktif mahasiswa?">
+                <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3.75h7l4 4V20.25H7z"/><path d="M14 3.75v4h4M10 12h5M10 15.5h5"/></svg></div>
+                <h3>Surat Akademik</h3>
+                <p>Informasi surat keterangan aktif dan layanan persuratan.</p>
+            </article>
+
+            <article class="service-card" role="button" tabindex="0" data-question="Apa saja informasi akademik yang tersedia?">
+                <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8v8H8zM8 2v2M16 2v2M8 20v2M16 20v2"/></svg></div>
+                <h3>Informasi Akademik</h3>
+                <p>Bantuan informasi seputar administrasi perkuliahan.</p>
+            </article>
+
+            <article class="service-card" role="button" tabindex="0" data-question="Bagaimana alur pengajuan administrasi mahasiswa?">
+                <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></div>
+                <h3>Prosedur Administrasi</h3>
+                <p>Panduan tahapan pengajuan administrasi mahasiswa.</p>
+            </article>
+
+            <article class="service-card" role="button" tabindex="0" data-question="Dokumen apa yang perlu disiapkan untuk pengajuan surat aktif?">
+                <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3.75h14v16.5H5z"/><path d="M8 8h8M8 11.5h8M8 15h5"/></svg></div>
+                <h3>Persyaratan Dokumen</h3>
+                <p>Informasi dokumen yang perlu dipersiapkan.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="chat-section" id="chat">
+        <div class="section-heading">
+            <h2>Asisten Akademik UNPRI</h2>
+            <p>Mulai percakapan untuk mendapatkan bantuan informasi akademik.</p>
+        </div>
+
+        <div class="chat-card">
+            <div class="chat-header">
+                <div>
+                    <strong>AdminKampus AI</strong>
+                    <small>Asisten Administrasi Akademik</small>
+                </div>
+                <button class="secondary-button" id="newChat">Percakapan Baru</button>
+            </div>
+
+            <div class="chat-messages" id="messages" aria-live="polite">
+                <div class="welcome-message">
+                    <div class="bot-avatar">AI</div>
+                    <div class="message bot">
+                        Halo! Selamat datang di AdminKampus AI.
+
+                        Silakan ajukan pertanyaan mengenai administrasi akademik. Saya akan membantu berdasarkan dokumen referensi yang tersedia.
+                    </div>
+                </div>
+            </div>
+
+            <form class="composer" id="chatForm">
+                <textarea id="question"
+                    minlength="5"
+                    maxlength="2000"
+                    required
+                    placeholder="Tulis pertanyaan akademik Anda di sini..."></textarea>
+
+                <div class="composer-footer">
+                    <span class="composer-hint">Enter untuk mengirim · Shift + Enter untuk baris baru</span>
+                    <div class="composer-actions">
+                        <button class="send-button" id="sendButton" type="submit">Kirim Pertanyaan ↑</button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="chat-notice">
+                Jawaban AI bergantung pada dokumen referensi yang tersedia.
+                Selalu konfirmasi informasi resmi kepada pihak kampus.
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer" id="footer">
+    <div class="footer-inner">
+        <div>
+            <div class="footer-brand">
+                <div class="footer-logo-placeholder" aria-label="Area logo UNPRI">UNPRI</div>
+                <div>
+                    <strong>AdminKampus AI</strong>
+                    <p>Asisten Administrasi Akademik<br>Universitas Prima Indonesia</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-note">
+            <strong>Informasi Akademik</strong>
+            <p>Asisten informasi akademik berbasis dokumen referensi.<br>
+            Untuk kebijakan dan layanan resmi, silakan konfirmasi kepada unit terkait UNPRI.</p>
+        </div>
+    </div>
+    <div class="footer-bottom">© AdminKampus AI · Prototype pengembangan sistem informasi akademik</div>
+</footer>
+
+<script>
+const chatForm = document.getElementById("chatForm");
+const questionInput = document.getElementById("question");
+const messages = document.getElementById("messages");
+const sendButton = document.getElementById("sendButton");
+const heroForm = document.getElementById("heroForm");
+const heroQuestion = document.getElementById("heroQuestion");
+const newChatButton = document.getElementById("newChat");
+
+let isLoading = false;
+
+function focusChat() {
+    document.getElementById("chat").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => questionInput.focus(), 350);
+}
+
+function addMessage(text, type, notice = null) {
+    const message = document.createElement("div");
+    message.className = `message ${type}`;
+    message.textContent = text;
+
+    if (notice) {
+        const note = document.createElement("div");
+        note.className = "notice";
+        note.textContent = notice;
+        message.appendChild(note);
+    }
+
+    messages.appendChild(message);
+    messages.scrollTop = messages.scrollHeight;
+    return message;
+}
+
+async function sendMessage(question) {
+    if (isLoading) return;
+
+    isLoading = true;
+    sendButton.disabled = true;
+    sendButton.textContent = "Memproses...";
+
+    addMessage(question, "user");
+
+    const loading = addMessage(
+        "AdminKampus AI sedang menyusun jawaban...",
+        "bot"
+    );
+
+    try {
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                question,
+                source_version: 1
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Terjadi kesalahan pada server.");
+        }
+
+        loading.textContent = data.answer;
+
+        if (data.notice) {
+            const note = document.createElement("div");
+            note.className = "notice";
+            note.textContent = data.notice;
+            loading.appendChild(note);
+        }
+
+    } catch (error) {
+        loading.textContent = "Maaf, terjadi kesalahan: " + error.message;
+    } finally {
+        isLoading = false;
+        sendButton.disabled = false;
+        sendButton.textContent = "Kirim Pertanyaan ↑";
+        questionInput.focus();
+        messages.scrollTop = messages.scrollHeight;
+    }
+}
+
+chatForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const question = questionInput.value.trim();
+    if (question.length < 5 || isLoading) return;
+
+    questionInput.value = "";
+    await sendMessage(question);
+});
+
+heroForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const question = heroQuestion.value.trim();
+    if (question.length < 5 || isLoading) return;
+
+    heroQuestion.value = "";
+    focusChat();
+    sendMessage(question);
+});
+
+questionInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        chatForm.requestSubmit();
+    }
+});
+
+newChatButton.addEventListener("click", () => {
+    if (isLoading) return;
+
+    messages.replaceChildren();
+
+    const welcome = document.createElement("div");
+    welcome.className = "welcome-message";
+
+    const avatar = document.createElement("div");
+    avatar.className = "bot-avatar";
+    avatar.textContent = "AI";
+
+    const message = document.createElement("div");
+    message.className = "message bot";
+    message.textContent =
+        "Halo! Selamat datang kembali di AdminKampus AI. Silakan ajukan pertanyaan akademik Anda.";
+
+    welcome.append(avatar, message);
+    messages.appendChild(welcome);
+    questionInput.value = "";
+});
+
+document.querySelectorAll(".service-card").forEach((card) => {
+    card.addEventListener("click", () => {
+        const question = card.dataset.question;
+        focusChat();
+        questionInput.value = question;
+    });
+});
+</script>
+
+</body>
+</html>
+<img
+  src="/static/logo-adminkampus-ai.svg"
+  alt="AdminKampus AI"
+  width="260"
+  height="80"
+/>

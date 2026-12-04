@@ -1,0 +1,12 @@
+﻿{
+  "document_id": "DOC-ADM-001",
+  "source_version": 1,
+  "title": "Panduan Simulasi Pengajuan Surat Keterangan Aktif Mahasiswa",
+  "filename": "layanan-surat-aktif-v1.txt",
+  "content_type": "text/plain",
+  "language": "id",
+  "status": "synthetic",
+  "is_official_policy": false,
+  "description": "Dokumen simulasi untuk pengujian AdminKampus AI, bukan kebijakan resmi kampus.",
+  "storage_path": "data/sources/layanan-surat-aktif-v1.txt"
+}
